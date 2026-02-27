@@ -1,33 +1,23 @@
-import { Link, Tabs } from 'expo-router';
+import { View, Text } from 'react-native'
+import React from 'react'
+import { Tabs } from 'expo-router'
+import FontAwesome from '@expo/vector-icons/FontAwesome'
+import { TabBarIcon } from '@/components/TabBarIcon'
+import { Ionicons } from '@expo/vector-icons'
 
-import { HeaderButton } from '../../components/HeaderButton';
-import { TabBarIcon } from '../../components/TabBarIcon';
-
-export default function TabLayout() {
+export default function _layout() {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: 'black',
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <HeaderButton />
-            </Link>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="two"
-        options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-        }}
-      />
+    <Tabs screenOptions={{headerShown:false, tabBarStyle:{ margin: 20, borderRadius:120, paddingTop:14} }}  >
+      <Tabs.Screen name="index"  options={{
+        headerTintColor: 'black',
+        title: 'Home',
+        tabBarIcon: ({color, size})=><Ionicons name='home' size={size}  color={color}/>,
+      }} />
+      <Tabs.Screen name="settings" options={{
+        title: 'Settings',
+        tabBarIcon: ({color,size})=><Ionicons name='settings' size={size}  color={color}/>,
+        
+      }} />
     </Tabs>
-  );
+  )
 }

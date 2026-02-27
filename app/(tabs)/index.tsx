@@ -1,23 +1,30 @@
-import { Stack } from 'expo-router';
+import { View, Text, TextInput, TouchableOpacity, ScrollView, FlatList } from 'react-native'
+import React from 'react'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { Ionicons } from '@expo/vector-icons'
+import SearchBar from '@/components/SearchBar'
+import Categories from '@/components/Categories'
+import Restaurant from '@/components/Restaurant'
+import FoodList from '@/components/FoodList'
 
-import { StyleSheet, View } from 'react-native';
-
-import { ScreenContent } from '@/components/ScreenContent';
-
-export default function Home() {
+export default function index() {
   return (
-    <>
-      <Stack.Screen options={{ title: 'Tab One' }} />
-      <View style={styles.container}>
-        <ScreenContent path="app/(tabs)/index.tsx" title="Tab One" />
-      </View>
-    </>
-  );
-}
+    <SafeAreaView className='bg-white flex-1'>
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 24,
-  },
-});
+    <View className='px-4 mt-5'>
+      
+      <FlatList data={[1]}
+      ListHeaderComponent={()=>{
+        return(
+<View>
+  <SearchBar/>
+      <Categories/>
+</View>
+        )
+      }}  contentContainerStyle={{gap:16}} showsVerticalScrollIndicator={false} renderItem={({item})=><Restaurant />}/>
+
+      
+    </View>
+    </SafeAreaView>
+  )
+}
